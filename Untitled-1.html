@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Date with me? 💕</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Quicksand:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      min-height: 100vh;
+      font-family: 'Quicksand', sans-serif;
+      background: linear-gradient(160deg, #ffcce0, #e8c4f8, #d4a5f9, #ffb3d9);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .card {
+      background: rgba(255,255,255,0.92);
+      border-radius: 30px;
+      padding: 40px 30px;
+      max-width: 500px;
+      width: 100%;
+      box-shadow: 0 24px 64px rgba(123,31,162,0.22);
+    }
+
+    h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.8rem;
+      text-align: center;
+      background: linear-gradient(135deg, #d81b60, #7b1fa2);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      margin-bottom: 10px;
+    }
+
+    .sub { text-align: center; color: #9c27b0; margin-bottom: 10px; }
+    .ig { display: block; text-align: center; color: #e91e63; font-weight: 700; text-decoration: none; margin-bottom: 20px; }
+    .ask.hide, .form-page { display: none; }
+    .form-page.show { display: block; }
+    .big-emoji { font-size: 3rem; text-align: center; margin-bottom: 10px; }
+
+    .button-zone {
+      position: relative;
+      width: 100%;
+      height: 200px;
+      margin: 20px 0;
+      overflow: visible;
+    }
+
+    .btn-yes {
+      position: absolute;
+      left: 20px;
+      top: 50%;
+      transform: translateY(-50%);
+      padding: 16px 36px;
+      border: none;
+      border-radius: 50px;
+      font-family: 'Quicksand', sans-serif;
+      font-size: 1.2rem;
+      font-weight: 700;
+      cursor: pointer;
+      background: linear-gradient(135deg, #f50057, #aa00ff);
+      color: #fff;
+      z-index: 20;
+      transition: transform 0.2s, font-size 0.2s, padding 0.2s;
+    }
+
+    .btn-yes:hover { transform: translateY(-50%) scale(1.05); }
+
+    .btn-no {
+      position: absolute;
+      left: 220px;
+      top: 80px;
+      padding: 12px 28px;
+      border: 2px solid #ce93d8;
+      border-radius: 50px;
+      font-family: 'Quicksand', sans-serif;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      background: #fce4ec;
+      color: #7b1fa2;
+      z-index: 15;
+      transition: left 0.1s linear, top 0.1s linear;
+    }
+
+    .sad-zone { display: none; text-align: center; margin-top: 10px; }
+    .sad-zone.show { display: block; }
+    .sad-zone img { width: 150px; height: 150px; object-fit: cover; border-radius: 16px; border: 3px solid #f48fb1; }
+    .sad-msg { color: #c2185b; font-weight: 700; margin-top: 10px; }
+    .try-count { color: #9c27b0; font-size: 0.85rem; margin-top: 5px; }
+
+    label { display: block; color: #7b1fa2; font-weight: 700; margin-bottom: 7px; }
+    .field { margin-bottom: 18px; }
+
+    input, textarea {
+      width: 100%;
+      padding: 13px 15px;
+      border: 2px solid #f8bbd9;
+      border-radius: 14px;
+      font-family: 'Quicksand', sans-serif;
+      font-size: 1rem;
+      background: #fff5f8;
+      color: #4a148c;
+    }
+
+    textarea { min-height: 95px; resize: vertical; }
+
+    .submit-btn {
+      width: 100%;
+      padding: 15px;
+      border: none;
+      border-radius: 14px;
+      font-family: 'Quicksand', sans-serif;
+      font-size: 1.1rem;
+      font-weight: 700;
+      cursor: pointer;
+      background: linear-gradient(135deg, #e91e63, #9c27b0);
+      color: #fff;
+    }
+
+    .done { display: none; text-align: center; }
+    .done.show { display: block; }
+    .form.hide { display: none; }
+
+    .preview {
+      background: #fff0f6;
+      border: 2px solid #f8bbd9;
+      border-radius: 14px;
+      padding: 14px;
+      margin: 18px 0;
+      text-align: left;
+      line-height: 1.8;
+      color: #4a148c;
+      font-size: 0.9rem;
+    }
+
+    .ig-btn {
+      display: inline-block;
+      margin-top: 12px;
+      padding: 15px 30px;
+      background: linear-gradient(135deg, #e91e63, #9c27b0);
+      color: #fff;
+      text-decoration: none;
+      border-radius: 50px;
+      font-weight: 700;
+      font-size: 1.05rem;
+      border: none;
+      cursor: pointer;
+      box-shadow: 0 8px 24px rgba(233,30,99,0.35);
+    }
+
+    .copied-note {
+      color: #2e7d32;
+      font-weight: 700;
+      margin-top: 12px;
+      font-size: 0.95rem;
+    }
+
+    .instruction {
+      color: #7b1fa2;
+      font-size: 0.9rem;
+      margin-top: 10px;
+      line-height: 1.5;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="card">
+
+    <div class="ask" id="askScreen">
+      <div class="big-emoji">🌸</div>
+      <h1>Do you wanna go on a date with me?</h1>
+      <p class="sub">There's only one right answer… 😏</p>
+      <a href="https://www.instagram.com/77__ati__mm/" target="_blank" class="ig">@77__ati__mm 💜</a>
+
+      <div class="button-zone" id="buttonZone">
+        <button type="button" class="btn-yes" id="btnYes">Yes! 💖</button>
+        <button type="button" class="btn-no" id="btnNo">No 😢</button>
+      </div>
+
+      <div class="sad-zone" id="sadZone">
+        <img id="sadImg" src="" alt="sad gif" />
+        <p class="sad-msg" id="sadMsg"></p>
+        <p class="try-count" id="tryCount"></p>
+      </div>
+    </div>
+
+    <div class="form-page" id="formPage">
+      <div class="big-emoji">🎉</div>
+      <h1>Best answer ever!</h1>
+      <p class="sub">Now let's plan our date…</p>
+
+      <form class="form" id="dateForm">
+        <div class="field">
+          <label for="where">📍 Where should we go?</label>
+          <input type="text" id="where" placeholder="Restaurant, cinema, park…" required />
+        </div>
+        <div class="field">
+          <label for="when">📅 When?</label>
+          <input type="datetime-local" id="when" required />
+        </div>
+        <div class="field">
+          <label for="love">💜 What do you love about me?</label>
+          <textarea id="love" placeholder="Say something cute… 💗" required></textarea>
+        </div>
+        <button type="submit" class="submit-btn">Send to Hatim on Instagram 💌</button>
+      </form>
+
+      <div class="done" id="done">
+        <div class="big-emoji">💖</div>
+        <h1 style="font-size:1.5rem;">Almost done!</h1>
+        <p class="sub">Your answers are ready to send!</p>
+
+        <div class="preview" id="preview"></div>
+
+        <p class="copied-note" id="copiedNote">✅ Answers copied!</p>
+        <p class="instruction">
+          Tap the button below → Instagram opens →<br>
+          <strong>Paste</strong> in the chat and hit <strong>Send</strong> 💕
+        </p>
+
+        <a href="https://ig.me/77__ati__mm/" target="_blank" class="ig-btn" id="openIgBtn">
+          Open Instagram DM 💌
+        </a>
+      </div>
+    </div>
+
+  </div>
+
+  <script>
+    const askScreen  = document.getElementById('askScreen');
+    const formPage   = document.getElementById('formPage');
+    const buttonZone = document.getElementById('buttonZone');
+    const btnYes     = document.getElementById('btnYes');
+    const btnNo      = document.getElementById('btnNo');
+    const sadZone    = document.getElementById('sadZone');
+    const sadImg     = document.getElementById('sadImg');
+    const sadMsg     = document.getElementById('sadMsg');
+    const tryCount   = document.getElementById('tryCount');
+    const dateForm   = document.getElementById('dateForm');
+    const done       = document.getElementById('done');
+    const preview    = document.getElementById('preview');
+    const copiedNote = document.getElementById('copiedNote');
+    const openIgBtn  = document.getElementById('openIgBtn');
+
+    const IG_USERNAME = '77__ati__mm';
+    const IG_DM_LINK  = 'https://ig.me/m/' + IG_USERNAME;
+
+    const sadList = [
+      { gif: 'https://media.giphy.com/media/ISOckXuTDhafO/giphy.gif', msg: "Nooo don't do this to me! 🥺" },
+      { gif: 'https://media.giphy.com/media/3o6Zt4HU9qM8VrGcOk/giphy.gif', msg: 'My heart just shattered 💔' },
+      { gif: 'https://media.giphy.com/media/l3q2K5jinAlAltCs8/giphy.gif', msg: 'Think again please!! 😭' },
+      { gif: 'https://media.giphy.com/media/26BRuo6sGiljlHw4E/giphy.gif', msg: "I'll cry all night… 🥺" },
+      { gif: 'https://media.giphy.com/media/BEob5qwBHqDIc/giphy.gif', msg: 'Pretty please?? 🍒' },
+      { gif: 'https://media.giphy.com/media/13CoXDiaCcGyfu/giphy.gif', msg: 'Wrong button buddy 😢' }
+    ];
+
+    let attempts = 0;
+    let yesSize = 1;
+    let dmMessage = '';
+
+    function moveNoButton() {
+      const zoneRect = buttonZone.getBoundingClientRect();
+      const btnRect  = btnNo.getBoundingClientRect();
+      const maxX = zoneRect.width - btnRect.width - 10;
+      const maxY = zoneRect.height - btnRect.height - 10;
+      btnNo.style.left = Math.floor(Math.random() * maxX) + 'px';
+      btnNo.style.top  = Math.floor(Math.random() * maxY) + 'px';
+    }
+
+    function handleNoAttempt() {
+      attempts++;
+      moveNoButton();
+      yesSize += 0.1;
+      btnYes.style.fontSize = (1.2 * yesSize) + 'rem';
+      btnYes.style.padding  = `${16 * yesSize}px ${36 * yesSize}px`;
+      const item = sadList[(attempts - 1) % sadList.length];
+      sadImg.src = item.gif;
+      sadMsg.textContent = item.msg;
+      sadZone.classList.add('show');
+      tryCount.textContent = attempts === 1
+        ? 'Nice try… 😏'
+        : `You tried ${attempts} times! No keeps running 😂`;
+    }
+
+    btnYes.addEventListener('click', () => {
+      askScreen.classList.add('hide');
+      formPage.classList.add('show');
+    });
+
+    btnNo.addEventListener('mouseenter', handleNoAttempt);
+    btnNo.addEventListener('mousedown', (e) => { e.preventDefault(); handleNoAttempt(); });
+    btnNo.addEventListener('click', (e) => { e.preventDefault(); handleNoAttempt(); });
+    btnNo.addEventListener('touchstart', (e) => { e.preventDefault(); handleNoAttempt(); }, { passive: false });
+
+    // Build the DM message
+    function buildMessage(where, formattedDate, love) {
+      return (
+        `Hey Hatim! 💕 I said YES to the date!\n\n` +
+        `📍 Where: ${where}\n` +
+        `📅 When: ${formattedDate}\n` +
+        `💜 What I love about you: ${love}\n\n` +
+        `Can't wait! 🥰`
+      );
+    }
+
+    // Copy text to clipboard
+    async function copyToClipboard(text) {
+      try {
+        await navigator.clipboard.writeText(text);
+        return true;
+      } catch (err) {
+        // Fallback for older phones
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed';
+        ta.style.left = '-9999px';
+        document.body.appendChild(ta);
+        ta.select();
+        const ok = document.execCommand('copy');
+        document.body.removeChild(ta);
+        return ok;
+      }
+    }
+
+    // On submit: copy answers + open Instagram DM
+    dateForm.addEventListener('submit', async function (e) {
+      e.preventDefault();
+
+      const where = document.getElementById('where').value.trim();
+      const when  = document.getElementById('when').value;
+      const love  = document.getElementById('love').value.trim();
+
+      if (!where || !when || !love) {
+        alert('Please fill in all fields 💕');
+        return;
+      }
+
+      const formattedDate = new Date(when).toLocaleString('en-US', {
+        weekday: 'long', month: 'long', day: 'numeric',
+        year: 'numeric', hour: 'numeric', minute: '2-digit'
+      });
+
+      dmMessage = buildMessage(where, formattedDate, love);
+
+      preview.innerHTML =
+        '<strong>📍 Where:</strong> ' + where + '<br>' +
+        '<strong>📅 When:</strong> ' + formattedDate + '<br>' +
+        '<strong>💜 What I love about you:</strong> ' + love;
+
+      const copied = await copyToClipboard(dmMessage);
+
+      if (copied) {
+        copiedNote.textContent = '✅ Answers copied! Paste them in Instagram.';
+      } else {
+        copiedNote.textContent = '⚠️ Copy the text above manually, then open Instagram.';
+      }
+
+      dateForm.classList.add('hide');
+      done.classList.add('show');
+
+      // Auto-open Instagram DM after short delay
+      setTimeout(() => {
+        window.open(IG_DM_LINK, '_blank');
+      }, 800);
+    });
+
+    // Button also opens IG (in case popup was blocked)
+    openIgBtn.href = IG_DM_LINK;
+
+    moveNoButton();
+  </script>
+</body>
+</html>
